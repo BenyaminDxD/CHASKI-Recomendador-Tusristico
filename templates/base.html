@@ -1,0 +1,203 @@
+<!doctype html>
+<html class="light" lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>{% block title %}CHASKI — Puno, Peru{% endblock %}</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed-variant": "#5a00c6",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-primary": "#d2bbff",
+                    "on-tertiary-fixed": "#390c00",
+                    "outline": "#7b7487",
+                    "secondary-container": "#fe932c",
+                    "surface-container": "#e5eeff",
+                    "on-secondary-fixed-variant": "#6e3900",
+                    "tertiary": "#912b00",
+                    "on-error": "#ffffff",
+                    "tertiary-container": "#b93b04",
+                    "tertiary-fixed": "#ffdbd0",
+                    "on-tertiary-container": "#ffdfd6",
+                    "on-secondary-fixed": "#2f1500",
+                    "secondary": "#904d00",
+                    "surface-bright": "#f8f9ff",
+                    "surface-variant": "#d9e3f4",
+                    "on-tertiary-fixed-variant": "#832600",
+                    "error-container": "#ffdad6",
+                    "primary-container": "#7c3aed",
+                    "secondary-fixed-dim": "#ffb77d",
+                    "on-tertiary": "#ffffff",
+                    "outline-variant": "#ccc3d8",
+                    "primary-fixed-dim": "#d2bbff",
+                    "on-surface-variant": "#4a4455",
+                    "on-primary-container": "#ede0ff",
+                    "primary": "#630ed4",
+                    "secondary-fixed": "#ffdcc3",
+                    "surface-dim": "#d1dbec",
+                    "tertiary-fixed-dim": "#ffb59d",
+                    "on-secondary": "#ffffff",
+                    "surface-container-high": "#dfe9fa",
+                    "on-error-container": "#93000a",
+                    "on-background": "#121c28",
+                    "inverse-on-surface": "#eaf1ff",
+                    "on-primary": "#ffffff",
+                    "surface": "#f8f9ff",
+                    "on-secondary-container": "#663500",
+                    "on-surface": "#121c28",
+                    "surface-container-low": "#eef4ff",
+                    "surface-tint": "#732ee4",
+                    "on-primary-fixed": "#25005a",
+                    "surface-container-highest": "#d9e3f4",
+                    "error": "#ba1a1a",
+                    "primary-fixed": "#eaddff",
+                    "background": "#f8f9ff",
+                    "inverse-surface": "#27313e"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xl": "32px",
+                    "sm": "8px",
+                    "lg": "24px",
+                    "2xl": "48px",
+                    "unit": "4px",
+                    "container-margin": "20px",
+                    "xs": "4px",
+                    "3xl": "64px",
+                    "gutter": "16px",
+                    "md": "16px"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "display-lg": ["Plus Jakarta Sans"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "caption": ["Inter"]
+            },
+            "fontSize": {
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+.material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+.glass-effect {
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+.text-shadow-strong {
+        text-shadow: 0px 4px 12px rgba(0,0,0,0.4);
+      }
+@keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-10px); }
+      }
+.animate-float {
+        animation: float 6s ease-in-out infinite;
+      }
+.form-card-shadow {
+            box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.05);
+        }
+.glass-header {
+            backdrop-filter: blur(12px);
+        }
+body {
+      min-height: max(884px, 100dvh);
+    }
+.hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+.hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+.custom-radio:checked + label {
+            background-color: #7c3aed;
+            color: #ffffff;
+            border-color: #7c3aed;
+        }
+.chip-active {
+            background-color: #7c3aed !important;
+            color: #ffffff !important;
+            border-color: #7c3aed !important;
+        }
+.glass-effect {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+.hero-gradient {
+            background: linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.7) 100%);
+        }
+.card-elevation {
+            box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.05);
+        }
+.card-elevation:hover {
+            box-shadow: 0px 10px 30px rgba(124, 58, 237, 0.08);
+        }
+</style>
+{% block head %}{% endblock %}
+</head>
+<body class="{% block bodyclass %}bg-background text-on-background font-body-md min-h-screen pb-32{% endblock %}">
+
+{% block content %}{% endblock %}
+
+{% block navbar %}
+<nav class="fixed bottom-0 w-full z-50 rounded-t-xl bg-surface/80 backdrop-blur-md shadow-[0px_-4px_20px_rgba(0,0,0,0.05)]">
+<div class="flex justify-around items-center h-20 px-4 w-full max-w-2xl mx-auto">
+  <a href="{{ url_for('bienvenida') }}" class="flex flex-col items-center justify-center font-label-md text-label-md active:scale-90 transition-all duration-200 {% if request.endpoint == 'bienvenida' %}text-primary{% else %}text-on-surface-variant{% endif %}">
+    <span class="material-symbols-outlined">home</span><span>Inicio</span>
+  </a>
+  <a href="{{ url_for('registro') }}" class="flex flex-col items-center justify-center font-label-md text-label-md active:scale-90 transition-all duration-200 {% if request.endpoint in ['registro','preferencias','resultado'] %}text-primary{% else %}text-on-surface-variant{% endif %}">
+    <span class="material-symbols-outlined">explore</span><span>Rutas</span>
+  </a>
+  <a href="{{ url_for('explorar') }}" class="flex flex-col items-center justify-center font-label-md text-label-md active:scale-90 transition-all duration-200 {% if request.endpoint == 'explorar' %}text-primary{% else %}text-on-surface-variant{% endif %}">
+    <span class="material-symbols-outlined">travel_explore</span><span>Explorar</span>
+  </a>
+  <a href="{{ url_for('gastronomia') }}" class="flex flex-col items-center justify-center font-label-md text-label-md active:scale-90 transition-all duration-200 {% if request.endpoint == 'gastronomia' %}text-primary{% else %}text-on-surface-variant{% endif %}">
+    <span class="material-symbols-outlined">restaurant</span><span>Comida</span>
+  </a>
+  <a href="{{ url_for('favoritos') }}" class="flex flex-col items-center justify-center font-label-md text-label-md active:scale-90 transition-all duration-200 {% if request.endpoint == 'favoritos' %}text-primary{% else %}text-on-surface-variant{% endif %}">
+    <span class="material-symbols-outlined">favorite</span><span>Mi viaje</span>
+  </a>
+  <a href="{{ url_for('arbol_view') }}" class="flex flex-col items-center justify-center font-label-md text-label-md active:scale-90 transition-all duration-200 {% if request.endpoint == 'arbol_view' %}text-primary{% else %}text-on-surface-variant{% endif %}">
+    <span class="material-symbols-outlined">forest</span><span>Arbol</span>
+  </a>
+  {% if session.get('usuario_id') %}
+  <!-- Cerrar sesion: solo visible cuando hay un usuario logueado -->
+  <a href="{{ url_for('logout') }}" class="flex flex-col items-center justify-center font-label-md text-label-md active:scale-90 transition-all duration-200 text-on-surface-variant">
+    <span class="material-symbols-outlined">logout</span><span>Salir</span>
+  </a>
+  {% endif %}
+</div>
+</nav>
+{% endblock %}
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!-- ═══ FONDO DINAMICO: las fotos de static/imagenes/ rotan con fade suave ═══
+     Se usa en la portada y en el menu principal. Si no hay fotos aun,
+     se muestra la imagen de respaldo del diseño original. -->
+{% set fotos = fotos_fondo(10) %}
+<div class="fixed inset-0 z-0 bg-primary" id="fondo-slideshow">
+{% if fotos %}
+  {% for f in fotos %}
+  <div class="fondo-slide absolute inset-0 bg-cover bg-center transition-opacity duration-[1800ms] ease-in-out {% if loop.first %}opacity-100{% else %}opacity-0{% endif %}"
+       style="background-image: url('{{ f }}')"></div>
+  {% endfor %}
+{% else %}
+  <div class="absolute inset-0 bg-cover bg-center"
+       style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuApi5Mv0CsncVmvAa0Ilw827b1VsQ9xdCAB9kzL0LwR47o0Uin4t3Ac4LGyFfyX0jvNnAHxikpsTFdE04WQXCQToS7fsOcWPpUYR-TarmRvs3uXSLoIFZCy_VvEilnK56gUUnY76Wdl2uoG1K-wnehvnRhjmuN6Df4Gi9K8LvayT-2HGfiHAZWcAQ_HfgGbBtdUln1sXUuSSHFsqtRPzR45aSRcaUffeoO-S1nApHI0R7Z3yiugf4uRgE2MhFsRctkk_XSH6to647Zi')"></div>
+{% endif %}
+<!-- Gradientes para que el texto siempre sea legible sobre cualquier foto -->
+<div class="absolute inset-0 bg-gradient-to-b from-black/50 via-black/10 to-black/80"></div>
+</div>
+{% if fotos and fotos|length > 1 %}
+<script>
+// Rotacion automatica: cada 6 segundos la siguiente foto hace fade-in
+(function () {
+  const slides = document.querySelectorAll('#fondo-slideshow .fondo-slide');
+  let actual = 0;
+  setInterval(function () {
+    slides[actual].classList.replace('opacity-100', 'opacity-0');
+    actual = (actual + 1) % slides.length;
+    slides[actual].classList.replace('opacity-0', 'opacity-100');
+  }, 6000);
+})();
+</script>
+{% endif %}

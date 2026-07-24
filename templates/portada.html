@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block bodyclass %}bg-background text-on-background font-body-md min-h-screen overflow-x-hidden{% endblock %}
+{% block navbar %}{% endblock %}
+{% block content %}
+{% include "_fondo_slideshow.html" %}
+
+<!-- ═══ PORTADA: primera pantalla de la app. Sin menu ni botones de
+     navegacion: solo la identidad de Chaski y el acceso. ═══ -->
+<main class="relative z-10 flex flex-col items-center justify-center min-h-screen px-container-margin py-xl max-w-md mx-auto text-center">
+
+  <!-- Logotipo -->
+  <div class="mb-6 inline-flex items-center justify-center p-sm bg-primary-container rounded-full animate-float shadow-lg">
+    <span class="material-symbols-outlined text-on-primary-container text-[40px]">directions_run</span>
+  </div>
+
+  <!-- Nombre -->
+  <h1 class="font-display-lg text-display-lg text-white text-shadow-strong tracking-tighter uppercase mb-3">
+    CHASKI
+  </h1>
+
+  <!-- Frase descriptiva -->
+  <p class="font-headline-md text-headline-md text-white/90 text-shadow-strong leading-tight mb-2">
+    Tu guia inteligente por Puno
+  </p>
+  <p class="font-body-md text-white/75 text-shadow-strong max-w-xs mb-10">
+    Descubre rutas, sabores y experiencias del altiplano, recomendadas por inteligencia artificial segun tus gustos.
+  </p>
+
+  <!-- Unico boton grande: Registrarse -->
+  <a href="{{ url_for('registro') }}"
+     class="w-full h-16 flex items-center justify-center gap-3 bg-primary-container hover:bg-primary text-on-primary-container hover:text-on-primary font-label-md text-[18px] rounded-full shadow-2xl transition-all duration-200 active:scale-95">
+    <span class="material-symbols-outlined">person_add</span>
+    Registrarse
+  </a>
+
+  <!-- Enlace pequeño para quien ya tiene cuenta -->
+  <a href="{{ url_for('login') }}"
+     class="mt-6 text-white/85 font-label-md text-label-md underline underline-offset-4 active:scale-95 transition-transform">
+    Ya tengo cuenta → Iniciar sesion
+  </a>
+</main>
+{% endblock %}
